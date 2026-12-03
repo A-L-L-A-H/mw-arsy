@@ -24,16 +24,27 @@ async fn models(State(ctx): State<AppContext>) -> Result<Response> {
 }
 
 #[debug_handler]
-async fn chat(State(ctx): State<AppContext>, headers: HeaderMap, Json(body): Json<serde_json::Value>) -> Result<Response> {
+async fn chat(
+    State(ctx): State<AppContext>,
+    headers: HeaderMap,
+    Json(body): Json<serde_json::Value>,
+) -> Result<Response> {
     let s = Settings::from_context(&ctx)?;
     if !s.api_key.is_empty() {
-        let auth = headers.get("authorization").and_then(|h| h.to_str().ok()).unwrap_or("");
+        let auth = headers
+            .get("authorization")
+            .and_then(|h| h.to_str().ok())
+            .unwrap_or("");
         if auth != format!("Bearer {}", s.api_key) {
             return unauthorized("bad token");
         }
     }
     let model = body.get("model").and_then(|v| v.as_str()).unwrap_or("");
-    let mut candidates: Vec<&Upstream> = s.upstreams.iter().filter(|u| u.models.iter().any(|m| m == model || m == "*")).collect();
+    let mut candidates: Vec<&Upstream> = s
+        .upstreams
+        .iter()
+        .filter(|u| u.models.iter().any(|m| m == model || m == "*"))
+        .collect();
     if candidates.is_empty() {
         candidates = s.upstreams.iter().collect();
     }
@@ -41,12 +52,24 @@ async fn chat(State(ctx): State<AppContext>, headers: HeaderMap, Json(body): Jso
     let mut last_err = String::from("no upstream configured");
     for u in candidates {
         let url = format!("{}/chat/completions", u.base_url.trim_end_matches('/'));
-        match client.post(&url).bearer_auth(&u.api_key).json(&body).send().await {
+        match client
+            .post(&url)
+            .bearer_auth(&u.api_key)
+            .json(&body)
+            .send()
+            .await
+        {
             Ok(r) if r.status().is_success() => {
-                let v: serde_json::Value = r.json().await.map_err(|e| Error::string(&e.to_string()))?;                return format::json(v);
+                let v: serde_json::Value =
+                    r.json().await.map_err(|e| Error::string(&e.to_string()))?;
+                return format::json(v);
             }
-            Ok(r) => { last_err = format!("{}: {}", u.name, r.status()); }
-            Err(e) => { last_err = format!("{}: {}", u.name, e); }
+            Ok(r) => {
+                last_err = format!("{}: {}", u.name, r.status());
+            }
+            Err(e) => {
+                last_err = format!("{}: {}", u.name, e);
+            }
         }
     }
     bad_request(last_err)
