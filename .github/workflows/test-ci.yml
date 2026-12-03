@@ -24,3 +24,11 @@ jobs:
         run: |
           source $HOME/.cargo/env
           cargo clippy --all-targets --all-features -- -D warnings
+      - name: Run unit tests
+        run: |
+          source $HOME/.cargo/env
+          cargo test --all --lib
+      - name: Run integration tests
+        run: |
+          source $HOME/.cargo/env
+          cargo test --all --tests
