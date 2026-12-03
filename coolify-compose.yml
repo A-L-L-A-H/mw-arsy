@@ -1,0 +1,33 @@
+# MW Arsy - Coolify Deployment Configuration
+version: '3.8'
+
+services:
+  mw-arsy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mw-arsy
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    environment:
+      - RUST_LOG=info
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5150/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "coolify.managed=true"
+      - "coolify.resource=mw-arsy"
+      - "traefik.enable=true"
+      - "traefik.http.routers.mw-arsy.rule=Host(`mw-arsy.a-l-l-a-h.com`)"
+      - "traefik.http.routers.mw-arsy.entrypoints=websecure"
+      - "traefik.http.routers.mw-arsy.tls.certresolver=letsencrypt"
+      - "traefik.http.services.mw-arsy.loadbalancer.server.port=5150"
+
+networks:
+  default:
+    name: coolify
+    external: true

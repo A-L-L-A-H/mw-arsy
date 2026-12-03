@@ -1,0 +1,19 @@
+logger:
+  enable: true
+  pretty_backtrace: false
+  level: info
+  format: json
+
+server:
+  port: 5150
+  binding: 0.0.0.0
+  host: http://localhost
+  middlewares: {}
+
+workers:
+  mode: BackgroundAsync
+
+settings:
+  api_key: ""
+  fallback_cooldown_secs: 30
+  upstreams: []

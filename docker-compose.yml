@@ -1,0 +1,17 @@
+services:
+  mw-arsy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mw-arsy
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5150:5150"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5150/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

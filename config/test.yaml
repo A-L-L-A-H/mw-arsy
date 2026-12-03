@@ -1,0 +1,23 @@
+logger:
+  enable: true
+  pretty_backtrace: true
+  level: debug
+  format: compact
+
+server:
+  port: 5150
+  binding: 127.0.0.1
+  host: http://localhost
+  middlewares: {}
+
+workers:
+  mode: BackgroundAsync
+
+settings:
+  api_key: "test-key"
+  fallback_cooldown_secs: 30
+  upstreams:
+    - name: openai
+      base_url: "https://api.openai.com/v1"
+      api_key: ""
+      models: ["gpt-4o-mini", "*"]
