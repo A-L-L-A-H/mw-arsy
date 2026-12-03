@@ -30,7 +30,6 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push image
         run: |
-          git config --global --add safe.directory /github/workspace
           docker build --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" --label "org.opencontainers.image.version=${{ github.event.inputs.version }}" -t ghcr.io/${{ github.repository }}:${{ github.event.inputs.version }} -t ghcr.io/${{ github.repository }}:latest .
           docker push ghcr.io/${{ github.repository }}:${{ github.event.inputs.version }}
           docker push ghcr.io/${{ github.repository }}:latest
