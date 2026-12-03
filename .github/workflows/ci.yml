@@ -14,8 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      - name: Install rustfmt and clippy
+        run: rustup component add rustfmt clippy
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Run clippy
