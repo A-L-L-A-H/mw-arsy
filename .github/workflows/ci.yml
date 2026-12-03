@@ -13,21 +13,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Install rustfmt and clippy
-        run: rustup component add rustfmt clippy
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+          source $HOME/.cargo/env
+          rustup component add rustfmt clippy
       - name: Check formatting
-        run: cargo fmt --all -- --check
+        run: |
+          source $HOME/.cargo/env
+          cargo fmt --all -- --check
       - name: Run clippy
-        run: cargo clippy --all-targets --all-features -- -D warnings
+        run: |
+          source $HOME/.cargo/env
+          cargo clippy --all-targets --all-features -- -D warnings
 
   test:
     name: Test Suite
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+          source $HOME/.cargo/env
       - name: Run unit tests
-        run: cargo test --all --lib
+        run: |
+          source $HOME/.cargo/env
+          cargo test --all --lib
       - name: Run integration tests
-        run: cargo test --all --tests
+        run: |
+          source $HOME/.cargo/env
+          cargo test --all --tests
