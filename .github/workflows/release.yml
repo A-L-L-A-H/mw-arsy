@@ -36,8 +36,7 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:${{ github.event.inputs.version }}
             ghcr.io/${{ github.repository }}:latest
-          labels: |
-            org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.version=${{ github.event.inputs.version }}
+          build-args: |
+            BUILDKIT_INLINE_CACHE=0
           cache-from: type=gha
           cache-to: type=gha,mode=max
