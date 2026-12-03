@@ -29,9 +29,8 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push image
-        env:
-          DOCKER_BUILDKIT: "0"
         run: |
+          git config --global --add safe.directory /github/workspace
           docker build -t ghcr.io/${{ github.repository }}:${{ github.event.inputs.version }} -t ghcr.io/${{ github.repository }}:latest .
           docker push ghcr.io/${{ github.repository }}:${{ github.event.inputs.version }}
           docker push ghcr.io/${{ github.repository }}:latest
