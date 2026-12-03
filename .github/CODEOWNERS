@@ -1,0 +1,18 @@
+# Global owners
+* @The-Batteries
+
+# CI/CD workflows
+/.github/workflows/ @The-Batteries
+
+# Docker
+Dockerfile @The-Batteries
+docker-compose.yml @The-Batteries
+coolify-compose.yml @The-Batteries
+
+# Rust source
+/src/ @The-Batteries
+/Cargo.toml @The-Batteries
+/Cargo.lock @The-Batteries
+
+# Config
+/config/ @The-Batteries
