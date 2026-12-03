@@ -43,3 +43,5 @@ jobs:
             org.opencontainers.image.version=${{ github.event.inputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          build-args: |
+            BUILDKIT_INLINE_CACHE=0
