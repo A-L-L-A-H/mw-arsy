@@ -14,7 +14,7 @@ env:
 jobs:
   code-quality:
     name: Code Quality
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust
@@ -33,7 +33,7 @@ jobs:
 
   test:
     name: Test Suite
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust
@@ -51,7 +51,7 @@ jobs:
 
   docker:
     name: Docker Build & Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     needs: [code-quality, test]
     steps:
       - uses: actions/checkout@v4
@@ -89,7 +89,7 @@ jobs:
 
   release:
     name: Release & Publish
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     needs: [code-quality, test, docker]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
