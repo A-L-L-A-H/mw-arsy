@@ -11,7 +11,7 @@ jobs:
   test:
     runs-on: [self-hosted, Linux, X64, default]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Rust
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
@@ -38,7 +38,7 @@ jobs:
     runs-on: [self-hosted, Linux, X64, default]
     needs: test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate docker compose config
         run: docker compose config -q
       - name: Build image
