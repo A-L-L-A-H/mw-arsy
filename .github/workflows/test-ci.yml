@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust
@@ -35,7 +35,7 @@ jobs:
           cargo test --all --tests
 
   docker:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, default]
     needs: test
     steps:
       - uses: actions/checkout@v4
